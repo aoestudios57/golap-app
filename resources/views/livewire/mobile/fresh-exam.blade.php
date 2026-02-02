@@ -1,0 +1,276 @@
+<div class="bg-gray-900 text-white min-h-screen pb-24">
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700">
+        <div class="px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="{{ route('home') }}" class="mr-3 p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </a>
+                    <h1 class="text-lg font-bold">
+                        @if(!$examStarted)
+                            Prüfungsmodus
+                        @else
+                            {{ ucfirst($career) }} Prüfung
+                        @endif
+                    </h1>
+                </div>
+                
+                @if($examStarted && !$examCompleted)
+                <div class="text-sm text-gray-300">
+                    Frage {{ $currentQuestionIndex + 1 }} von {{ $totalQuestions }}
+                </div>
+                @endif
+            </div>
+            
+            @if($examStarted && !$examCompleted)
+            <div class="h-1 bg-gray-700 mt-3">
+                <div class="h-full bg-blue-600 transition-all duration-300" 
+                     style="width: {{ $progress }}%">
+                </div>
+            </div>
+            @endif
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-4 py-4">
+        @if(!$examStarted)
+            <!-- Career Selection -->
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold mb-4">Wähle dein Berufsfeld</h2>
+                <p class="text-gray-400 mb-6 text-sm">Wähle das Berufsfeld, in dem du die Prüfung ablegen möchtest.</p>
+                
+                <div class="space-y-3">
+                    <!-- Betriebstechnik Card -->
+                    <div class="bg-gray-800 rounded-xl border border-gray-700 p-4 hover:bg-gray-700 transition-colors cursor-pointer"
+                         wire:click="startExam('betriebstechnik')">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-lg font-bold mb-1">Betriebstechnik</h3>
+                                <p class="text-gray-400 text-sm">15-20 Fragen</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Applikationsentwicklung Card -->
+                    <div class="bg-gray-800 rounded-xl border border-gray-700 p-4 hover:bg-gray-700 transition-colors cursor-pointer"
+                         wire:click="startExam('applikationsentwicklung')">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-lg font-bold mb-1">Applikationsentwicklung</h3>
+                                <p class="text-gray-400 text-sm">15-20 Fragen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-4 bg-yellow-900/50 border border-yellow-500 rounded-lg">
+                    <div class="flex items-start">
+                        <svg class="w-5 h-5 text-yellow-400 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                        </svg>
+                        <div>
+                            <h4 class="font-bold text-yellow-400 text-sm">Wichtiger Hinweis</h4>
+                            <p class="text-sm text-yellow-300">Die Prüfung besteht aus 15-20 zufälligen Fragen. Du benötigst mindestens 90% richtige Antworten, um die Prüfung zu bestehen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        @elseif($examCompleted)
+            <!-- Results Screen -->
+            <div class="bg-gray-800 rounded-xl p-6 text-center">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center {{ $examResults['score_percentage'] >= 90 ? 'bg-green-600' : 'bg-red-600' }}">
+                    @if($examResults['score_percentage'] >= 90)
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    @else
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    @endif
+                </div>
+                
+                <h2 class="text-2xl font-bold mb-2">
+                    @if($examResults['score_percentage'] >= 90)
+                        Bestanden!
+                    @else
+                        Nicht bestanden
+                    @endif
+                </h2>
+                
+                <div class="text-gray-400 mb-6 text-sm">
+                    Du hast {{ $examResults['correct'] }} von {{ $examResults['total'] }} Fragen richtig beantwortet.
+                </div>
+                
+                <div class="w-full bg-gray-700 rounded-full h-2.5 mb-6">
+                    <div class="bg-blue-600 h-2.5 rounded-full" 
+                         style="width: {{ $examResults['score_percentage'] }}%">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <div class="text-2xl font-bold text-green-400">{{ $examResults['correct'] }}</div>
+                        <div class="text-sm text-gray-400">Richtig</div>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg">
+                        <div class="text-2xl font-bold text-red-400">{{ $examResults['wrong'] }}</div>
+                        <div class="text-sm text-gray-400">Falsch</div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <a href="{{ route('home') }}" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        Zurück zur Startseite
+                    </a>
+                    
+                    <button wire:click="$refresh" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Erneut versuchen
+                    </button>
+                </div>
+            </div>
+            
+        @else
+            <!-- Question -->
+            <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                <div class="text-sm text-gray-400 mb-2">Frage {{ $currentQuestionIndex + 1 }} von {{ $totalQuestions }}</div>
+                <h2 class="text-lg font-semibold mb-4">{{ $currentQuestion['frage'] }}</h2>
+                
+                <div class="space-y-3">
+                    @foreach($answers as $key => $answer)
+                        @php
+                            $isSelected = $selectedAnswer === $key;
+                            $isCorrect = $answer['is_correct'];
+                            $showFeedback = $showResult;
+                        @endphp
+                        
+                        <button 
+                            wire:click="selectAnswer('{{ $key }}')"
+                            @disabled($showResult)
+                            wire:key="answer-{{ $key }}-{{ $currentQuestionIndex }}"
+                            class="w-full text-left px-4 py-3 rounded-lg transition-all duration-200 flex items-center 
+                                   @if($showFeedback && $isCorrect) bg-green-900 border-2 border-green-500
+                                   @elseif($showFeedback && $isSelected && !$isCorrect) bg-red-900 border-2 border-red-500
+                                   @elseif(!$showFeedback && $isSelected) bg-blue-900 border-2 border-blue-500
+                                   @else bg-gray-700 border border-gray-600 hover:bg-gray-600 @endif">
+                            
+                            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5
+                                   @if($showFeedback && $isCorrect) bg-green-500 border-green-500
+                                   @elseif($showFeedback && $isSelected && !$isCorrect) bg-red-500 border-red-500
+                                   @elseif(!$showFeedback && $isSelected) bg-blue-500 border-blue-500
+                                   @else border-gray-500 @endif">
+                                <span class="text-xs font-bold text-white">
+                                    {{ strtoupper($key) }}
+                                </span>
+                            </span>
+                            
+                            <span class="text-left flex-1
+                                   @if($showFeedback && $isCorrect) text-green-400
+                                   @elseif($showFeedback && $isSelected && !$isCorrect) text-red-400
+                                   @elseif(!$showFeedback && $isSelected) text-blue-400
+                                   @else text-gray-200 @endif">
+                                {{ $answer['text'] }}
+                                
+                                @if($showFeedback)
+                                    @if($isCorrect)
+                                        <div class="mt-1 text-xs text-green-400 font-medium flex items-center">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            Richtige Antwort
+                                        </div>
+                                    @elseif($isSelected)
+                                        <div class="mt-1 text-xs text-red-400 font-medium flex items-center">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
+                                            Deine Auswahl
+                                        </div>
+                                    @endif
+                                @endif
+                            </span>
+                        </button>
+                    @endforeach
+                    
+                    @if($showResult && !$isCorrect)
+                        @php
+                            $correctAnswer = null;
+                            foreach($answers as $key => $answer) {
+                                if ($answer['is_correct']) {
+                                    $correctAnswer = [
+                                        'key' => $key,
+                                        'text' => $answer['text']
+                                    ];
+                                    break;
+                                }
+                            }
+                        @endphp
+                        @if($correctAnswer)
+                            <div class="mt-3 p-2 bg-blue-900/50 border border-blue-500/50 rounded">
+                                <p class="text-blue-300 text-xs">
+                                    Richtige Antwort: <span class="font-bold">{{ strtoupper($correctAnswer['key']) }}. {{ $correctAnswer['text'] }}</span>
+                                </p>
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex justify-between items-center mt-3">
+                    <div class="text-xs text-gray-400">
+                        @if($showResult)
+                            @if($isCorrect)
+                                <span class="text-green-400">
+                                    <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Richtig!
+                                </span>
+                            @else
+                                <span class="text-red-400">
+                                    <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                    Leider falsch
+                                </span>
+                            @endif
+                        @endif
+                    </div>
+                    
+                    @if($showResult)
+                        <button 
+                            wire:click="nextQuestion"
+                            class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center text-sm">
+                            {{ $currentQuestionIndex < $totalQuestions - 1 ? 'Nächste Frage' : 'Ergebnisse anzeigen' }}
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    @endif
+                </div>
+            </div>
+        @endif
+    </main>
+</div>
